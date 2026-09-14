@@ -1,4 +1,4 @@
-name: 'dbt_dugout'
+name: test_{{ var('project_suffix') }}
 version: '1.0.0'
 config-version: 2
 
@@ -18,11 +18,6 @@ clean-targets:
   - "dbt_packages"
 
 models:
-  +freshness:
-    build_after:
-      count: 4
-      period: hour
-      updates_on: all
   dbt_dugout:
     # Staging models
     staging:
@@ -39,16 +34,12 @@ models:
         +group: mart
         +access: public
       +schema: mart
-      +materialized: table
+      +materialized: "{{ var('project_suffix') }}"
 
 seeds:
   dbt_dugout:
     +enabled: false
 
-vars:
-  # Add any project variables here
-  start_date: '2019-01-01'
-  end_date: '2023-12-31'
 
 tests:
   +severity: warn
