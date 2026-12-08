@@ -19,7 +19,7 @@ final as (
         p.position_abbreviation,
         s.year,
         s.salary,
-        s.salary_in_millions as salary_millions,
+        s.salary_millions,
         t.team_name,
         t.league,
         t.division,
